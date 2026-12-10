@@ -2,7 +2,7 @@ from django.shortcuts import render
 from django.http import HttpResponse, Http404
 from django.views.generic import ListView, CreateView
 from django.urls import reverse_lazy
-from .models import Specialty
+from .models import Specialty, Patient
 
 
 def home(req, name):
@@ -21,6 +21,11 @@ class AddSpecialityView(CreateView):
     fields = ["name"]
     success_url = reverse_lazy("listeSpecialities")
 
+class ListPatientView(ListView):
+    model = Patient
+    template_name = "accounts/liste_patients.html"
+    context_object_name = "patients"
+
 
 def detailSpeciality(req, id):
     try:
@@ -32,3 +37,4 @@ def detailSpeciality(req, id):
         "spec": specialty,
         "doctors": list_doc,
     })
+
